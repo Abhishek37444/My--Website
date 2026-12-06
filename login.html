@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — LifeLink</title>
+  <meta
+    name="description"
+    content="Log in to your LifeLink demonstration account for community volunteer coordination and public blood donation updates."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-body">
+  <!-- Top Informational Notice -->
+  <div class="safety-bar" role="region" aria-label="Important safety notice">
+    <div class="container safety-bar__inner">
+      <span class="safety-bar__badge">Informational Only</span>
+      <p>
+        This is a <strong>demonstration design</strong>. LifeLink does not store real passwords, share private donor contact details, or replace emergency medical services.
+      </p>
+    </div>
+  </div>
+
+  <!-- Shared Header -->
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="Return to LifeLink Homepage">
+        <svg
+          class="logo__icon"
+          width="36"
+          height="36"
+          viewBox="0 0 36 36"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <rect width="36" height="36" rx="10" fill="#DC2626" />
+          <path
+            d="M18 7.5C18 7.5 11.5 14.3 11.5 19.2C11.5 22.8 14.4 25.7 18 25.7C21.6 25.7 24.5 22.8 24.5 19.2C24.5 14.3 18 7.5 18 7.5Z"
+            fill="#FFFFFF"
+          />
+          <path
+            d="M14.5 19.4H16.8L17.9 16.8L19.3 21.5L20.4 19.4H22"
+            stroke="#DC2626"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="logo__text">
+          Life<span class="logo__accent">Link</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        aria-label="Open navigation menu"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html#donation-info" class="nav-link">Donation Info</a></li>
+          <li><a href="index.html#blood-banks" class="nav-link">Blood Banks</a></li>
+          <li><a href="index.html#volunteer" class="nav-link">Volunteer</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn--ghost is-current" aria-current="page">Log In</a>
+          <a href="register.html" class="btn btn--primary">Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Auth Layout -->
+  <main class="auth-main">
+    <div class="container auth-grid">
+      <!-- Left Information Panel (Dark Navy) -->
+      <section class="auth-panel" aria-label="About logging into LifeLink">
+        <span class="demo-tag demo-tag--dark">Fictional Demo Design</span>
+        <h1 class="auth-panel__title">Welcome Back to LifeLink</h1>
+        <p class="auth-panel__subtitle">
+          Sign in to explore how community volunteers and supporters coordinate non-medical blood drive help safely.
+        </p>
+
+        <ul class="auth-panel__list">
+          <li>
+            <span class="auth-check" aria-hidden="true">✓</span>
+            <span>Private contact details are never displayed publicly.</span>
+          </li>
+          <li>
+            <span class="auth-check" aria-hidden="true">✓</span>
+            <span>Licensed clinics handle all medical screenings and appointments.</span>
+          </li>
+          <li>
+            <span class="auth-check" aria-hidden="true">✓</span>
+            <span>Static preview mode: entering demo details does not send data to any server.</span>
+          </li>
+        </ul>
+
+        <a href="index.html" class="auth-panel__back">&larr; Back to Homepage</a>
+      </section>
+
+      <!-- Right Login Card (White) -->
+      <section class="auth-card" aria-labelledby="loginHeading">
+        <div class="auth-card__header">
+          <h2 id="loginHeading">Log In to Your Account</h2>
+          <p>Use your account credentials, or test the form safely in preview mode.</p>
+          <p class="auth-connection-note" id="supabaseStatusNote" aria-live="polite"></p>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              name="email"
+              class="input"
+              placeholder="e.g., alex.demo@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="loginPassword">Password</label>
+              <button
+                type="button"
+                class="text-btn"
+                data-toggle-password="loginPassword"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+            <input
+              type="password"
+              id="loginPassword"
+              name="password"
+              class="input"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <div class="auth-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberDemo" name="remember" />
+              <span>Keep me signed in (demo preview)</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full btn--lg">
+            Log In (Demo Preview)
+          </button>
+
+          <div class="form-feedback" id="loginFeedback" aria-live="polite"></div>
+        </form>
+
+        <div class="auth-card__footer">
+          <p>
+            New to LifeLink?
+            <a href="register.html" class="auth-link">Create an account</a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container footer__bottom">
+      <p>
+        &copy; 2026 LifeLink Demonstration Project. Fictional data only. Does not display private donor details, make medical decisions, or replace emergency services.
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
